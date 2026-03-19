@@ -5,7 +5,7 @@ def encryptRailFence(text, key):
     row, col = 0, 0
 
     for char in text:
-        # Change direction at top or bottom rail
+       
         if row == 0 or row == key - 1:
             direction_down = not direction_down
 
@@ -14,7 +14,7 @@ def encryptRailFence(text, key):
 
         row += 1 if direction_down else -1
 
-    # Read zigzag row by row
+   
     result = []
     for i in range(key):
         for j in range(len(text)):
@@ -30,7 +30,7 @@ def decryptRailFence(cipher, key):
     direction_down = None
     row, col = 0, 0
 
-    # Mark zigzag pattern with *
+    
     for _ in range(len(cipher)):
         if row == 0:
             direction_down = True
@@ -42,7 +42,7 @@ def decryptRailFence(cipher, key):
 
         row += 1 if direction_down else -1
 
-    # Fill cipher letters
+   
     index = 0
     for i in range(key):
         for j in range(len(cipher)):
@@ -50,7 +50,7 @@ def decryptRailFence(cipher, key):
                 rail[i][j] = cipher[index]
                 index += 1
 
-    # Read zigzag to get original text
+    
     result = []
     row, col = 0, 0
 
@@ -68,9 +68,9 @@ def decryptRailFence(cipher, key):
     return "".join(result)
 
 
-# Driver code
+
 if __name__ == "__main__":
-    message = "HELLOWORLD"
+    message = "AYUSHKARN"
     key = 3
 
     encrypted = encryptRailFence(message, key)
